@@ -1,0 +1,191 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ប្រហុកស្រុកខ្មែរ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;700&family=Moul&display=swap">
+<style>
+/* Layout: sticky slim header, split hero (text + jar illustration), filter tabs, product grid, order panel beside grid on desktop and below on phone. */
+:root{
+  --bg:#EEF2EE; --surface:#FFFFFF; --ink:#1B2A27; --muted:#55645F; --line:#CFD9D3;
+  --brine:#2F5D56; --chili:#C9331B; --chili-ink:#FFFFFF; --turmeric:#E8A317;
+  --font-display:"Moul","Kantumruy Pro",serif; --font-body:"Kantumruy Pro","Noto Sans Khmer",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111917; --surface:#1A2623; --ink:#E9F0EC; --muted:#9DB0A8; --line:#2C3C37;
+  --brine:#7FB5A9; --chili:#F0583E; --chili-ink:#1A0A06; --turmeric:#F2B53A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111917; --surface:#1A2623; --ink:#E9F0EC; --muted:#9DB0A8; --line:#2C3C37;
+  --brine:#7FB5A9; --chili:#F0583E; --chili-ink:#1A0A06; --turmeric:#F2B53A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{margin:0;font-weight:700}
+h1,h2,.logo{font-family:var(--font-display);font-weight:400;text-wrap:balance;line-height:1.5}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--turmeric);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;border-bottom:1px solid var(--line)}
+.logo{font-size:1.15rem;color:var(--chili)}
+.nav-link{color:var(--ink);text-decoration:none;font-weight:500;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;padding-block:48px}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(1.6rem,4.6vw,2.6rem);margin-bottom:14px}
+.hero p{color:var(--muted);max-width:52ch;margin:0 0 22px}
+.btn{display:inline-block;background:var(--chili);color:var(--chili-ink);border:0;border-radius:8px;padding:10px 20px;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;color:var(--muted);font-size:.9rem}
+.facts span::before{content:"•";color:var(--turmeric);margin-right:8px}
+.jar{width:100%;height:auto;aspect-ratio:1408/768;object-fit:cover;border-radius:14px;display:block}
+section{padding-block:28px}
+h2{font-size:1.25rem;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 16px}
+.tab[aria-pressed="true"]{background:var(--brine);color:var(--bg);border-color:var(--brine)}
+.shop{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+.shop>*{min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card svg{width:64px;height:64px}
+.card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.card h3{font-size:1.02rem}
+.card .desc{color:var(--muted);font-size:.88rem;margin:0;flex:1}
+.price{font-weight:700;font-variant-numeric:tabular-nums}
+.price small{color:var(--muted);font-weight:400}
+.qty{display:flex;align-items:center;gap:10px;margin-top:6px}
+.qty button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.qty output{min-width:1.5em;text-align:center;font-variant-numeric:tabular-nums}
+.add{margin-left:auto;background:var(--chili);color:var(--chili-ink);border:0;border-radius:8px;padding:6px 14px;font-weight:700}
+.order{position:sticky;top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.order h2{font-size:1.05rem}
+.order ul{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.order li{display:flex;justify-content:space-between;gap:10px;font-size:.92rem}
+.order li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;font-weight:700;font-variant-numeric:tabular-nums}
+.empty{color:var(--muted);font-size:.9rem}
+.field{display:block;margin-top:12px;font-size:.88rem;color:var(--muted)}
+.field input{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+#msg{width:100%;margin-top:12px;min-height:110px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:.88rem}
+.copy{width:100%;margin-top:10px}
+.note{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.steps div{border-top:3px solid var(--turmeric);padding-top:10px}
+.steps h3{font-size:1rem}
+.steps p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:.9rem}
+footer b{color:var(--ink);user-select:all}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-block:32px}.jar{order:-1}.shop{grid-template-columns:1fr}.order{position:static}}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="logo">ប្រហុកស្រុកខ្មែរ</div>
+  <a class="nav-link" href="#shop">ទិញឥឡូវ</a>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>ប្រហុកឆ្ងាញ់ ញ៉ាំឆ្ងាញ់ ដឹកដល់ផ្ទះ</h1>
+    <p>ប្រហុកធ្វើដោយដៃ ទុកបានយូរ ក្លិនឈ្ងុយ រសជាតិខ្មែរពិតៗ។ មានទាំងប្រហុកសម្រាប់ធ្វើម្ហូប និងម៉ាំលេងសម្រាប់ញ៉ាំជាមួយគ្រួសារ មិត្តភក្តិ។</p>
+    <a class="btn" href="#shop">មើលទំនិញ</a>
+    <div class="facts"><span>ដឹកទូទាំងភ្នំពេញ</span><span>ដឹកទៅខេត្តតាមឡាន</span><span>បង់ប្រាក់ពេលទទួល</span></div>
+  </div>
+  <img class="jar" src="prahok-ktis.jpg" width="1408" height="768" alt="ប្រហុកខ្ទិះ ញ៉ាំជាមួយបន្លែស្រស់ ត្រសក់ សណ្តែកបណ្តុំ និងស្លឹកគ្រៃ">
+</div>
+
+<section id="shop">
+  <h2>ទំនិញរបស់យើង</h2>
+  <p class="sub">ជ្រើសរើសទំនិញ ដាក់ក្នុងបញ្ជី រួចចម្លងសារបញ្ជាទិញផ្ញើមកយើង។</p>
+  <div class="tabs" role="group" aria-label="ប្រភេទទំនិញ">
+    <button class="tab" data-f="all" aria-pressed="true">ទាំងអស់</button>
+    <button class="tab" data-f="prahok" aria-pressed="false">ប្រហុក</button>
+    <button class="tab" data-f="snack" aria-pressed="false">ញ៉ាំលេង</button>
+  </div>
+  <div class="shop">
+    <div class="grid" id="grid"></div>
+    <aside class="order" aria-live="polite">
+      <h2>បញ្ជីបញ្ជាទិញ</h2>
+      <ul id="lines"></ul>
+      <div class="total"><span>សរុប</span><span id="total">$0.00</span></div>
+      <label class="field" for="name">ឈ្មោះ និងលេខទូរស័ព្ទ
+        <input id="name" type="text" placeholder="ឧ. សុខា 012 345 678"></label>
+      <label class="field" for="addr">អាសយដ្ឋានដឹក
+        <input id="addr" type="text" placeholder="ផ្ទះលេខ ផ្លូវ សង្កាត់"></label>
+      <textarea id="msg" readonly aria-label="សារបញ្ជាទិញ"></textarea>
+      <button class="btn copy" id="copy">ចម្លងសារបញ្ជាទិញ</button>
+      <p class="note" id="copied" hidden>បានចម្លងរួច។ បិទភ្ជាប់ក្នុង Telegram ឬ Facebook Messenger របស់ហាង។</p>
+    </aside>
+  </div>
+</section>
+
+<section>
+  <h2>របៀបបញ្ជាទិញ</h2>
+  <div class="steps" style="margin-top:14px">
+    <div><h3>ជ្រើសទំនិញ</h3><p>ចុច + ដើម្បីបន្ថែមទំនិញ ហើយបញ្ចូលឈ្មោះ អាសយដ្ឋាន។</p></div>
+    <div><h3>ផ្ញើសារមកយើង</h3><p>ចម្លងសារបញ្ជាទិញ រួចផ្ញើតាម Telegram ឬ Messenger។</p></div>
+    <div><h3>ទទួលទំនិញ</h3><p>យើងបញ្ជាក់តម្លៃដឹក ហើយអ្នកបង់ប្រាក់ពេលទទួលទំនិញ។</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>ទំនាក់ទំនង៖ Telegram <b>@your_shop</b> · ទូរស័ព្ទ <b>012 000 000</b></p>
+  <p>ទីតាំង៖ ភ្នំពេញ · បើកលក់រាល់ថ្ងៃ ម៉ោង ៧ ព្រឹក ដល់ ៧ ល្ងាច</p>
+  <p>សម្គាល់៖ ឈ្មោះទំនិញ តម្លៃ និងលេខទំនាក់ទំនងខាងលើជាគំរូ សូមកែតាមហាងពិតរបស់អ្នក។</p>
+</footer>
+</div>
+
+<script>
+var P=[
+ {id:1,t:"prahok",n:"ប្រហុកសាច់ (ឆៅ)",w:"១ គីឡូ",d:"ប្រហុកសាច់ឆៅ ទុកធ្វើម្ហូបខ្លួនឯង ដូចជាសម្លប្រហុក ឬចៀនតាមចិត្ត។",p:3,c:"var(--brine)",img:"prahok-dum.jpg"},
+ {id:2,t:"prahok",n:"ប្រហុកគ្រឿង",w:"១ គីឡូ",d:"ប្រហុកលាយគ្រឿង ម្ទេស ខ្ទឹមស រួចស្រេច ញ៉ាំជាមួយបន្លែស្រស់ និងត្រីអាំង។",p:4.5,c:"var(--turmeric)",img:"prahok-sruoy.jpg"},
+ {id:3,t:"prahok",n:"ប្រហុកខ្ទិះ",w:"១ ចាន",d:"ប្រហុកចៀនជាមួយសាច់ជ្រូក ខ្ទិះដូង និងម្ទេស ស្រួលញ៉ាំជាមួយបាយ។",p:3.5,c:"var(--chili)",img:"prahok-ktis.jpg"},
+ {id:4,t:"snack",n:"ត្រីរ៉ស់ងៀត",w:"២៥០ ក្រាម",d:"ត្រីរ៉ស់ហាលថ្ងៃ ចៀនស្រួយ ញ៉ាំជាមួយបាយឬម៉ាំលេង។",p:3.5,c:"var(--brine)",img:"trei-ngiet.jpg"},
+ {id:5,t:"snack",n:"ស្វាយជ្រក់ម្ទេស",w:"៣០០ ក្រាម",d:"ស្វាយខ្ចីជ្រក់ ជូរ ហឹរ ញ៉ាំជាមួយអំបិលម្ទេស។",p:2.5,c:"var(--turmeric)",img:"svay-jruk.jpg"},
+ {id:6,t:"snack",n:"សាច់គោងៀត",w:"២០០ ក្រាម",d:"សាច់គោហាលស្ងួត ទន់ ផ្អែម ហឹរបន្តិច។",p:5,c:"var(--chili)",img:"sach-ko-ngiet.jpg"}
+];
+var q={},filter="all";
+function money(x){return "$"+x.toFixed(2)}
+function jar(c){return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="4" width="24" height="8" rx="2" fill="var(--turmeric)"/><path d="M22 12h20l6 10v28c0 6-4 10-10 10H26c-6 0-10-4-10-10V22z" fill="'+c+'"/><rect x="18" y="30" width="28" height="14" fill="var(--bg)" opacity=".85"/></svg>'}
+function renderGrid(){
+  var h="";
+  P.filter(function(x){return filter==="all"||x.t===filter}).forEach(function(x){
+    h+='<div class="card">'+(x.img?'<img src="'+x.img+'" alt="'+x.n+'" loading="lazy">':jar(x.c))+'<h3>'+x.n+'</h3><p class="desc">'+x.d+'</p>'+
+    '<div class="price">'+money(x.p)+' <small>/ '+x.w+'</small></div>'+
+    '<div class="qty"><button aria-label="ដក '+x.n+'" data-a="-" data-i="'+x.id+'">−</button><output id="q'+x.id+'">'+(q[x.id]||0)+'</output>'+
+    '<button aria-label="បន្ថែម '+x.n+'" data-a="+" data-i="'+x.id+'">+</button></div></div>';
+  });
+  document.getElementById("grid").innerHTML=h;
+}
+function summary(){
+  var lines="",total=0,txt=[];
+  P.forEach(function(x){var n=q[x.id]||0;if(!n)return;var s=n*x.p;total+=s;
+    lines+='<li><span>'+x.n+' × '+n+'</span><span>'+money(s)+'</span></li>';
+    txt.push("- "+x.n+" ("+x.w+") × "+n+" = "+money(s));});
+  document.getElementById("lines").innerHTML=lines||'<li class="empty">មិនទាន់មានទំនិញ។ ចុច + ដើម្បីបន្ថែម។</li>';
+  document.getElementById("total").textContent=money(total);
+  var name=document.getElementById("name").value.trim(),addr=document.getElementById("addr").value.trim();
+  document.getElementById("msg").value=txt.length?
+    "សួស្តី ខ្ញុំចង់បញ្ជាទិញ៖\n"+txt.join("\n")+"\nសរុប៖ "+money(total)+"\nឈ្មោះ/ទូរស័ព្ទ៖ "+name+"\nអាសយដ្ឋាន៖ "+addr:"";
+}
+document.getElementById("grid").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var i=+b.dataset.i,v=q[i]||0;v=b.dataset.a==="+"?v+1:Math.max(0,v-1);q[i]=v;
+  document.getElementById("q"+i).textContent=v;summary();
+});
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+  filter=t.dataset.f;
+  document.querySelectorAll(".tab").forEach(function(o){o.setAttribute("aria-pressed",o===t)});
+  renderGrid();
+})});
+["name","addr"].forEach(function(id){document.getElementById(id).addEventListener("input",summary)});
+document.getElementById("copy").addEventListener("click",function(){
+  var m=document.getElementById("msg");if(!m.value)return;
+  var done=function(){document.getElementById("copied").hidden=false};
+  var fb=function(){m.select();try{document.execCommand("copy");done()}catch(e){m.focus()}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m.value).then(done,fb)}else{fb()}
+});
+q[1]=1;q[4]=1;
+renderGrid();summary();
+</script>
+
+</body></html>
